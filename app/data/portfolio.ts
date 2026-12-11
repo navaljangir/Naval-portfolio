@@ -13,8 +13,8 @@ export interface Project {
 
 export const personalInfo = {
   name: "Naval Kishor",
-  title: "Software Engineer",
-  tagline: "Building UPI payment systems, scalable backends, and AI debugging tools",
+  title: "Full-Stack Software Engineer",
+  tagline: "Full-stack engineer building UPI payment and AI features end to end in Go, Node.js, React and Android",
   email: "jangirnaval392003@gmail.com",
   phone: "+91-9697601000",
   location: "Bangalore, India",
@@ -23,27 +23,25 @@ export const personalInfo = {
     linkedin: "https://linkedin.com/in/nvl-kishor",
     leetcode: "https://leetcode.com/nvl_kishor",
   },
-  about: `I'm a software engineer on the UPI team at KreditBee, building payment systems that run at scale. I built NPCI's UPI Tap & Pay end-to-end (Go backend, Android, React frontend, database schema) as an NPCI launch partner, shipped mandate interoperability, and implemented SIM-based silent mobile verification.
+  about: `I'm a full-stack engineer on the UPI team at KreditBee, with 1.5+ years of owning payment and AI features end to end in Go, Node.js, React and Android. I built UPI Tap & Pay solo, launched as an NPCI partner at Global Fintech Fest 2026, and raised UPI device-binding success from 51% to 78%.
 
-I enjoy the debugging side as much as the building side. I tracked down a primary-replica lag issue that had affected ~48,000 users, fixed a token-invalidation bug failing transactions for hundreds of users daily, and built AI/LLM tools that let AI agents investigate production issues, cutting my team's debugging time from ~2 hours to ~10 minutes. Previously at Frontpage (YC S21), I built an AI-powered equity research product across the stack.`,
+I enjoy the debugging side as much as the building side. I root-caused a read-after-write bug hitting ~48,000 users, and built my team's first debugging tooling, which cut production triage from ~2 hours to 10 minutes. Previously at Frontpage (YC S21), I led the frontend of a new AI stock-research product and built its RAG chat.`,
 };
 
 export const skills = {
-  languages: ["Go (Golang)", "C++", "TypeScript", "JavaScript", "SQL"],
+  backend: ["Go", "Node.js", "Express", "TypeScript", "SQL", "REST APIs"],
   frontend: [
     "React",
-    "React Router 7",
     "Next.js",
-    "Zustand",
+    "React Router 7 (SSR)",
     "React Query",
-    "shadcn/ui",
-    "Radix UI",
+    "Zustand",
     "TailwindCSS",
+    "Android (NFC)",
   ],
-  backend: ["Node.js", "Express", "REST APIs", "WebSockets", "Microservices"],
-  databases: ["PostgreSQL", "MySQL (Amazon Aurora)", "Redis", "ProxySQL"],
-  devops: ["AWS (EKS, SQS, SNS)", "Docker", "Kubernetes", "CI/CD", "Prisma", "Amplitude Analytics"],
-  ai: ["OpenAI APIs", "RAG", "Vector Embeddings", "MCP-style AI Tooling"],
+  databases: ["MySQL", "PostgreSQL", "Redis"],
+  devops: ["AWS (EKS, SQS, SNS)", "Kubernetes", "Docker", "ProxySQL", "CI/CD", "Cron Jobs"],
+  ai: ["RAG", "Embeddings", "OpenAI APIs", "AI Agents", "Model Context Protocol (MCP)"],
 };
 
 export const experience = [
@@ -51,7 +49,7 @@ export const experience = [
     company: "KreditBee",
     badge: null,
     website: "https://www.kreditbee.in",
-    role: "Software Engineer – UPI Team",
+    role: "Software Engineer, UPI Team (Full-Stack)",
     location: "Bangalore, India",
     period: "January 2026 - Present",
     sections: [
@@ -59,19 +57,27 @@ export const experience = [
         title: "UPI Payments",
         website: null,
         highlights: [
-          "Designed and built NPCI's UPI Tap & Pay end-to-end across Android, Go backend, React frontend and database schema, enabling NFC payments at POS terminals without internet on the user's phone. Shipped as an NPCI launch partner.",
-          "Built Mandate Interoperability end-to-end, enabling users to transfer existing UPI mandates from other payment apps into KreditBee.",
-          "Implemented Silent Mobile Verification using network-based SIM verification through a PSP and telecom aggregator, removing user action from verification, and refactored the onboarding experience to reduce drop-offs.",
-          "Built the Dynamic Cohort engine for risk decisions, rewards and nudges, letting risk, rewards and marketing teams define cohort rules themselves instead of a custom engineering build for every new cohort.",
+          "Built UPI Tap & Pay solo, end to end: an Android NFC client that reads the merchant's NFC tag, a Go backend and React web. Cut payment time from 6s to 2–3s and launched as an NPCI partner at Global Fintech Fest 2026.",
+          "Raised UPI device-binding success from 51% to 78% across app and backend. Integrated Silent Mobile Verification, where a PSP session calls telecom-operator APIs over mobile data so the operator confirms the number with no user action (91% success), and replaced the SMS-path SIM picker with auto-selection of the registered SIM.",
+          "Built a self-serve, rule-based cohort engine that drives risk decisions, rewards and nudges for 100K daily transacting users (20M transactions/month). Risk, rewards and marketing teams launch cohorts with no engineering work.",
+          "Built Mandate Interoperability across app and backend with our PSP: users port existing UPI AutoPay (recurring-payment) mandates from other apps into KreditBee, and out via callbacks. Currently in limited rollout.",
         ],
       },
       {
         title: "Debugging, Reliability & AI Tooling",
         website: null,
         highlights: [
-          "Investigated logs and code to find and fix a primary-replica lag issue, where replica reads occurred before recent writes were replicated. The issue had affected approximately 48,000 users over 1.5 years. Built a ProxySQL simulator of the production Aurora writer/reader setup with configurable lag to reproduce these failures locally.",
-          "Built MCP-style AI debugging tools (KubeSense and Redash CLIs over internal inspection and query APIs, plus a production proxy) that let AI agents investigate production issues, cutting debugging time for the 10-person UPI team from ~2 hours to ~10 minutes.",
-          "Diagnosed and fixed a Google Ad ID token-invalidation bug that caused every transaction to fail for ~600–700 users per day, plus 300–400 daily UPI Lite registration failures.",
+          "Root-caused a silent failure hitting ~48K users, where a read from a lagging MySQL replica returned stale data right after a write to the primary. Proved it by rebuilding the topology locally (ProxySQL, primary and replica containers, injected network lag), then removed the redundant read.",
+          "Built the UPI team's first debugging tooling, cutting triage from ~2 hours to 10 minutes for 10 engineers: CLIs that return raw production data (read-only SQL, Kubernetes state, logs) to engineers and AI agents, a secured production proxy, and a monitor that flags undocumented PSP API changes.",
+          "Built an AI agent orchestrator over our engineering docs: agents write, test and debug code, spawn sub-agents and record learnings for future runs.",
+          "Fixed a Firebase App Instance ID token invalidation bug that failed every transaction for 600–700 users/day, and 300–400 daily registration failures on UPI Lite (on-device wallet).",
+        ],
+      },
+      {
+        title: "Mentorship",
+        website: null,
+        highlights: [
+          "Mentored 3 interns, including one who shipped UPI Circle (delegated payments) end to end.",
         ],
       },
     ],
@@ -80,35 +86,26 @@ export const experience = [
     company: "Frontpage",
     badge: "YC S21",
     website: "https://front.page",
-    role: "Software Engineer",
+    role: "Software Engineer (Jul 2025 - Jan 2026), Intern (Apr - Jul 2025)",
     location: "Bangalore, India",
     period: "April 2025 - January 2026",
     sections: [
       {
-        title: "EQHQ – New Product Development",
+        title: "EQHQ – AI Stock-Research Product",
         website: "https://eqhq.ai",
         highlights: [
-          "Developed the EQHQ frontend using React Router 7 (SSR), Zustand, and React Query, achieving page loads of <300ms on core routes and <400ms on data-heavy views.",
-          "Built responsive, accessible UI using shadcn/ui, Radix, and Tailwind, improving layout stability and mobile usability across breakpoints.",
-          "Integrated Amplitude Analytics + Session Replay, reducing debugging time by 30–40% and enabling faster identification of UX drop-offs.",
+          "Led the frontend from an empty repo: chose the React Router 7 architecture and component structure, and built a responsive two-sidebar layout for desktop and mobile.",
+          "Built RAG chat: the user's question plus the text they selected is matched by cosine similarity against annual-report and earnings-call chunks in PostgreSQL. The top 10–12 go to OpenAI with guardrails, and answers cite their sources.",
+          "Designed tree-structured chat: editing any message forks a branch, so users can switch between answers.",
         ],
       },
       {
         title: "Platform & Backend Engineering",
-        website: null,
-        highlights: [
-          "Built a multi-turn conversational AI backend with thread-based message persistence, integrating OpenAI Chat Completion APIs with streaming and context management.",
-          "Designed shareable URL system with access control and optimized price history pipeline via third-party provider integration, achieving significant cost savings.",
-          "Developed data refresh pipelines with admin tooling for issue reporting and targeted regeneration, resolving ingestion issues to ensure data integrity.",
-          "Configured Kubernetes infrastructure including namespaces, deployments, ConfigMaps, and CronJobs for automated pipeline execution and job alerting.",
-        ],
-      },
-      {
-        title: "FrontPage Platform Revamp",
         website: "https://front.page",
         highlights: [
-          "Migrated the core platform to React Router 7 (SSR) with Redux and React Query, improving routing performance by ~35–40% and reducing bundle fragmentation.",
-          "Optimized Core Web Vitals (LCP, FID, CLS), achieving 98+ Lighthouse scores and significantly improving first-render performance across key routes.",
+          "Migrated the web app to React Router 7 server-side rendering with Zustand and React Query, cutting page loads from ~1s to 300–400ms (98+ Lighthouse).",
+          "Built news and financial-metrics APIs from vendor data, PostgreSQL schemas, Kubernetes deployments and a full cluster migration.",
+          "Added Amplitude analytics and session replay.",
         ],
       },
     ],
@@ -224,5 +221,5 @@ export const education = {
   degree: "Bachelor of Technology",
   branch: "Computer Science and Engineering",
   gpa: "8.87",
-  period: "Sept 2021 - July 2025",
+  period: "2021 - 2025",
 };

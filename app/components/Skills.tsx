@@ -2,12 +2,11 @@ import { motion } from "framer-motion";
 import { skills } from "~/data/portfolio";
 
 const skillCategories = [
-  { key: "languages" as const, label: "Languages", icon: "{ }" },
-  { key: "frontend" as const, label: "Frontend", icon: "</>" },
   { key: "backend" as const, label: "Backend", icon: "[ ]" },
+  { key: "frontend" as const, label: "Frontend & Mobile", icon: "</>" },
   { key: "databases" as const, label: "Databases", icon: "db" },
-  { key: "devops" as const, label: "DevOps & Tools", icon: ">>>" },
-  { key: "ai" as const, label: "AI & LLM Tooling", icon: "AI" },
+  { key: "devops" as const, label: "Infra", icon: ">>>" },
+  { key: "ai" as const, label: "AI", icon: "AI" },
 ];
 
 export function Skills() {
