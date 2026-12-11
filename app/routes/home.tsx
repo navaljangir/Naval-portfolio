@@ -14,17 +14,17 @@ import { personalInfo } from "~/data/portfolio";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: `${personalInfo.name} | Software Engineer` },
+    { title: `${personalInfo.name} | ${personalInfo.title}` },
     {
       name: "description",
       content: personalInfo.tagline,
     },
     { name: "author", content: personalInfo.name },
-    { property: "og:title", content: `${personalInfo.name} | Software Engineer` },
+    { property: "og:title", content: `${personalInfo.name} | ${personalInfo.title}` },
     { property: "og:description", content: personalInfo.tagline },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: `${personalInfo.name} | Software Engineer` },
+    { name: "twitter:title", content: `${personalInfo.name} | ${personalInfo.title}` },
     { name: "twitter:description", content: personalInfo.tagline },
     { name: "theme-color", content: "#000000" },
   ];

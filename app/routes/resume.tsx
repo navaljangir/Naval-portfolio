@@ -6,7 +6,7 @@ import { personalInfo } from "~/data/portfolio";
 export function meta({}: Route.MetaArgs) {
   return [
     { title: `Resume | ${personalInfo.name}` },
-    { name: "description", content: `${personalInfo.name}'s Resume - Software Engineer` },
+    { name: "description", content: `${personalInfo.name}'s Resume - ${personalInfo.title}` },
   ];
 }
 

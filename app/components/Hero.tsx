@@ -7,7 +7,7 @@ const techStack = [
   "TypeScript",
   "React",
   "Node.js",
-  "PostgreSQL",
+  "Android",
   "Kubernetes",
 ];
 
