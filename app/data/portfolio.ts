@@ -14,7 +14,7 @@ export interface Project {
 export const personalInfo = {
   name: "Naval Kishor",
   title: "Full-Stack Software Engineer",
-  tagline: "Full-stack engineer building UPI payment and AI features end to end in Go, Node.js, React and Android",
+  tagline: "Software engineer who loves debugging and learning by building",
   email: "jangirnaval392003@gmail.com",
   phone: "+91-9697601000",
   location: "Bangalore, India",
@@ -23,9 +23,9 @@ export const personalInfo = {
     linkedin: "https://linkedin.com/in/nvl-kishor",
     leetcode: "https://leetcode.com/nvl_kishor",
   },
-  about: `I'm a full-stack engineer on the UPI team at KreditBee, with 1.5+ years of owning payment and AI features end to end in Go, Node.js, React and Android. I built UPI Tap & Pay solo, launched as an NPCI partner at Global Fintech Fest 2026, and raised UPI device-binding success from 51% to 78%.
+  about: `I'm Naval. I like understanding how things work, and the best way I've found is to build them and then find out where they break.
 
-I enjoy the debugging side as much as the building side. I root-caused a read-after-write bug hitting ~48,000 users, and built my team's first debugging tooling, which cut production triage from ~2 hours to 10 minutes. Previously at Frontpage (YC S21), I led the frontend of a new AI stock-research product and built its RAG chat.`,
+I joined Frontpage as an intern, was leading the frontend of a new product within the year, and now work on UPI payments at KreditBee. I pick up new languages and tools by using them on real problems.`,
 };
 
 export const skills = {
@@ -69,6 +69,9 @@ export const experience = [
         highlights: [
           "Root-caused a silent failure hitting ~48K users, where a read from a lagging MySQL replica returned stale data right after a write to the primary. Proved it by rebuilding the topology locally (ProxySQL, primary and replica containers, injected network lag), then removed the redundant read.",
           "Built the UPI team's first debugging tooling, cutting triage from ~2 hours to 10 minutes for 10 engineers: CLIs that return raw production data (read-only SQL, Kubernetes state, logs) to engineers and AI agents, a secured production proxy, and a monitor that flags undocumented PSP API changes.",
+          "Wrote test cases and integration and end-to-end tests across front end and back end, and built simulators for the NPCI common library (MPIN entry) and the PSP so full payment scenarios can be tested.",
+          "Set up multi-emulator test environments and used Frida to patch hardware-support checks, so UPI Lite and biometric payment flows can be tested on emulators.",
+          "Fixed incorrect transaction statuses and records in the database, resolved compliance issues, and documented the UPI system so more of the work can be automated.",
           "Built an AI agent orchestrator over our engineering docs: agents write, test and debug code, spawn sub-agents and record learnings for future runs.",
           "Fixed a Firebase App Instance ID token invalidation bug that failed every transaction for 600–700 users/day, and 300–400 daily registration failures on UPI Lite (on-device wallet).",
         ],

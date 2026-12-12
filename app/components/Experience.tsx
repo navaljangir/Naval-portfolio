@@ -1,112 +1,165 @@
-import { motion } from "framer-motion";
-import { Calendar, MapPin, ExternalLink } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronRight, ExternalLink } from "lucide-react";
 import { experience } from "~/data/portfolio";
+import { Window, SectionLabel } from "./Window";
+
+/** One colour per job, newest first. */
+const colors = ["#34d399", "#2dd4bf"];
+
+function Commit({
+  title,
+  highlights,
+  website,
+  color,
+  defaultOpen,
+}: {
+  title: string;
+  highlights: string[];
+  website: string | null;
+  color: string;
+  defaultOpen: boolean;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+
+  return (
+    <div className="relative">
+      {/* node on the side branch */}
+      <span
+        className="absolute -left-[29px] top-[5px] w-[9px] h-[9px] rounded-full transition-colors"
+        style={{ border: `2px solid ${color}`, background: open ? color : "var(--color-card)" }}
+      />
+      <button
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        className="flex items-center gap-2 text-left group"
+      >
+        <ChevronRight
+          size={12}
+          className={`text-[var(--color-muted-foreground)] transition-transform ${open ? "rotate-90" : ""}`}
+        />
+        <span className="font-mono text-[12px] group-hover:text-[var(--color-gradient-start)] transition-colors">
+          {title}
+        </span>
+        <span className="font-mono text-[10px] text-[var(--color-muted-foreground)]">
+          +{highlights.length}
+        </span>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden"
+          >
+            <ul className="pt-2.5 pl-5 space-y-2">
+              {highlights.map((h) => (
+                <li key={h} className="flex gap-2.5 text-[13px] text-[var(--color-muted)] leading-relaxed">
+                  <span className="font-mono select-none" style={{ color }}>+</span>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+            {website && (
+              <a
+                href={website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-5 mt-2 inline-flex items-center gap-1 text-[11px] font-mono text-[var(--color-muted-foreground)] hover:text-[var(--color-gradient-start)] transition-colors"
+              >
+                <ExternalLink size={10} /> {website.replace("https://", "")}
+              </a>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 export function Experience() {
   return (
-    <section id="experience" className="py-24 px-6">
+    <section id="experience" className="px-5 py-14">
       <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-2xl md:text-3xl font-bold mb-2">Experience</h2>
-          <div className="w-12 h-0.5 bg-gradient-to-r from-[var(--color-gradient-start)] to-[var(--color-gradient-end)] mb-8" />
-        </motion.div>
+        <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+          <SectionLabel n="03" label="work" />
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-0 md:left-4 top-0 bottom-0 w-px bg-[var(--color-border)]" />
+          <Window title="git log --graph --work" bodyClassName="p-5 sm:p-6">
+            <div className="relative">
+              {/* main line */}
+              <div className="absolute left-[5px] top-2 bottom-2 w-px bg-[var(--color-border-hover)]" />
 
-          {experience.map((exp, expIndex) => (
-            <motion.div
-              key={expIndex}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: expIndex * 0.1 }}
-              viewport={{ once: true }}
-              className="relative pl-8 md:pl-12 pb-12 last:pb-0"
-            >
-              {/* Timeline dot */}
-              <div className="absolute left-0 md:left-4 top-1 w-2 h-2 rounded-full bg-[var(--color-foreground)] transform -translate-x-1/2" />
-
-              {/* Company header */}
-              <div className="mb-6">
-                <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <a
-                    href={exp.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xl font-semibold hover:text-[var(--color-gradient-start)] transition-colors flex items-center gap-2 group"
-                  >
-                    {exp.company}
-                    <ExternalLink size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </a>
-                  {exp.badge && (
-                    <span className="px-2 py-0.5 text-xs font-medium bg-orange-500/20 text-orange-400 rounded">
-                      {exp.badge}
-                    </span>
-                  )}
-                </div>
-                <p className="text-[var(--color-foreground)] font-medium mb-2">
-                  {exp.role}
-                </p>
-                <div className="flex flex-wrap gap-4 text-sm text-[var(--color-muted)]">
-                  <span className="flex items-center gap-1">
-                    <Calendar size={14} />
-                    {exp.period}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <MapPin size={14} />
-                    {exp.location}
-                  </span>
-                </div>
-              </div>
-
-              {/* Experience sections */}
-              <div className="space-y-6">
-                {exp.sections.map((section, sectionIndex) => (
-                  <div
-                    key={sectionIndex}
-                    className="p-5 rounded-lg border border-[var(--color-border)] bg-[var(--color-card)]"
-                  >
-                    <div className="flex items-center justify-between mb-3">
-                      <h4 className="font-medium text-[var(--color-foreground)]">
-                        {section.title}
-                      </h4>
-                      {section.website && (
+              {experience.map((exp, i) => {
+                const color = colors[i % colors.length];
+                return (
+                  <div key={exp.company} className="pb-8">
+                    {/* head commit on the main line */}
+                    <div className="relative pl-8">
+                      <span
+                        className="absolute left-0 top-[5px] w-[11px] h-[11px] rounded-full"
+                        style={{ background: color, boxShadow: `0 0 12px ${color}99` }}
+                      />
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                         <a
-                          href={section.website}
+                          href={exp.website}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 text-xs text-[var(--color-muted)] hover:text-[var(--color-gradient-start)] transition-colors"
+                          className="text-[15px] font-semibold hover:opacity-80 transition-opacity"
                         >
-                          <ExternalLink size={12} />
-                          <span>Visit</span>
+                          {exp.company}
                         </a>
-                      )}
-                    </div>
-                    <ul className="space-y-2">
-                      {section.highlights.map((highlight, highlightIndex) => (
-                        <li
-                          key={highlightIndex}
-                          className="flex gap-3 text-sm text-[var(--color-muted)] leading-relaxed"
+                        <span
+                          className="font-mono text-[10px] px-1.5 py-0.5 rounded border"
+                          style={{ color, borderColor: `${color}55` }}
                         >
-                          <span className="text-[var(--color-gradient-start)] mt-1.5 flex-shrink-0">
-                            &bull;
-                          </span>
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
+                          {i === 0 ? "HEAD → now" : (exp.badge ?? "merged")}
+                        </span>
+                        <span className="font-mono text-[11px] text-[var(--color-muted-foreground)] sm:ml-auto">
+                          {exp.period}
+                        </span>
+                      </div>
+                      <p className="text-[12px] text-[var(--color-muted)] mt-0.5">{exp.role}</p>
+                    </div>
+
+                    {/* side branch */}
+                    <div className="relative ml-[5px] mt-1">
+                      <svg width="24" height="22" className="block" aria-hidden="true">
+                        <path d="M0.5 0 C0.5 14 20.5 8 20.5 22" fill="none" stroke={color} strokeWidth="1.5" />
+                      </svg>
+                      <div className="relative ml-5 pl-6 py-2 space-y-4">
+                        <div className="absolute left-0 top-0 bottom-0 w-[1.5px]" style={{ background: color }} />
+                        {exp.sections.map((s) => (
+                          <Commit
+                            key={s.title}
+                            title={s.title}
+                            highlights={s.highlights}
+                            website={s.website}
+                            color={color}
+                            defaultOpen
+                          />
+                        ))}
+                      </div>
+                      <svg width="24" height="22" className="block" aria-hidden="true">
+                        <path d="M20.5 0 C20.5 14 0.5 8 0.5 22" fill="none" stroke={color} strokeWidth="1.5" />
+                      </svg>
+                    </div>
                   </div>
-                ))}
+                );
+              })}
+
+              {/* first commit */}
+              <div className="relative pl-8">
+                <span className="absolute left-0 top-[3px] w-[11px] h-[11px] rounded-full border-2 border-[var(--color-muted-foreground)] bg-[var(--color-card)]" />
+                <p className="font-mono text-[11px] text-[var(--color-muted-foreground)]">
+                  init: joined Frontpage as an intern · April 2025
+                </p>
               </div>
-            </motion.div>
-          ))}
-        </div>
+            </div>
+          </Window>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,126 +1,49 @@
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Play, Image as ImageIcon } from "lucide-react";
-import { projects, type Project } from "~/data/portfolio";
-
-function ProjectMedia({ project }: { project: Project }) {
-  if (project.videoUrl) {
-    // YouTube embed
-    const videoId = project.videoUrl.includes("youtube.com")
-      ? new URL(project.videoUrl).searchParams.get("v")
-      : project.videoUrl.split("/").pop();
-
-    return (
-      <div className="relative aspect-video rounded-lg overflow-hidden bg-[var(--color-card)]">
-        <iframe
-          src={`https://www.youtube.com/embed/${videoId}`}
-          title={`${project.title} demo`}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="absolute inset-0 w-full h-full"
-        />
-      </div>
-    );
-  }
-
-  // Placeholder with project icon
-  return (
-    <div className="relative aspect-video rounded-lg overflow-hidden bg-gradient-to-br from-[var(--color-card)] to-[var(--color-card-hover)] border border-[var(--color-border)] flex items-center justify-center">
-      <div className="text-center">
-        <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-[var(--color-border)] flex items-center justify-center">
-          {project.demo ? (
-            <Play size={24} className="text-[var(--color-muted)]" />
-          ) : (
-            <ImageIcon size={24} className="text-[var(--color-muted)]" />
-          )}
-        </div>
-        <p className="text-sm text-[var(--color-muted)]">
-          {project.demo ? "Demo available" : "Coming soon"}
-        </p>
-      </div>
-    </div>
-  );
-}
+import { Github, ArrowUpRight } from "lucide-react";
+import { projects } from "~/data/portfolio";
+import { Window, SectionLabel } from "./Window";
 
 export function Projects() {
   return (
-    <section id="projects" className="py-24 px-6 bg-[var(--color-card)]">
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-2xl md:text-3xl font-bold mb-2">Projects</h2>
-          <div className="w-12 h-0.5 bg-gradient-to-r from-[var(--color-gradient-start)] to-[var(--color-gradient-end)] mb-8" />
+    <section id="projects" className="px-5 py-14">
+      <div className="max-w-4xl mx-auto">
+        <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+          <SectionLabel n="04" label="projects" />
         </motion.div>
 
-        <div className="grid gap-8">
-          {projects.map((project, index) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
+        <div className="grid md:grid-cols-2 gap-4">
+          {projects.map((p, i) => (
+            <motion.div
+              key={p.id}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="grid md:grid-cols-2 gap-6 p-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] card-hover"
+              transition={{ duration: 0.45, delay: (i % 2) * 0.08 }}
+              className={i === 0 ? "md:col-span-2" : ""}
             >
-              {/* Project Media */}
-              <div className={index % 2 === 1 ? "md:order-2" : ""}>
-                <ProjectMedia project={project} />
-              </div>
-
-              {/* Project Info */}
-              <div className="flex flex-col justify-center">
-                <div className="mb-2">
-                  <span className="text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">
-                    {project.subtitle}
-                  </span>
-                </div>
-                <h3 className="text-xl font-semibold mb-3">{project.title}</h3>
-                <p className="text-[var(--color-muted)] text-sm leading-relaxed mb-4">
-                  {project.description}
-                </p>
-
-                {/* Tech stack */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.slice(0, 6).map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-1 text-xs rounded bg-[var(--color-card)] border border-[var(--color-border)] text-[var(--color-muted)]"
-                    >
-                      {tech}
-                    </span>
+              <Window title={`${p.id}/README.md`} className="h-full card-hover" bodyClassName="p-5 flex flex-col h-full">
+                <h3 className="text-sm font-semibold">{p.title}</h3>
+                <p className="font-mono text-[11px] text-[var(--color-muted-foreground)] mb-2">{p.subtitle}</p>
+                <p className="text-[13px] text-[var(--color-muted)] leading-relaxed mb-4 flex-1">{p.description}</p>
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {p.technologies.slice(0, 6).map((t) => (
+                    <span key={t} className="chip !text-[11px] !py-0.5">{t}</span>
                   ))}
                 </div>
-
-                {/* Links */}
-                <div className="flex gap-4">
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors"
-                    >
-                      <Github size={16} />
-                      <span>Code</span>
+                <div className="flex gap-4 font-mono text-[11px]">
+                  {p.github && (
+                    <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">
+                      <Github size={12} /> code
                     </a>
                   )}
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors"
-                    >
-                      <ExternalLink size={16} />
-                      <span>Live Demo</span>
+                  {p.demo && (
+                    <a href={p.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[var(--color-gradient-start)] hover:opacity-80 transition-opacity">
+                      live demo <ArrowUpRight size={12} />
                     </a>
                   )}
                 </div>
-              </div>
-            </motion.article>
+              </Window>
+            </motion.div>
           ))}
         </div>
       </div>
