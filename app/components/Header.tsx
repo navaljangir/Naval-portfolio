@@ -1,110 +1,76 @@
 import { Link } from "react-router";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { personalInfo } from "~/data/portfolio";
 
 const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#github", label: "GitHub" },
-  { href: "#contact", label: "Contact" },
+  { href: "#about", label: "about" },
+  { href: "#skills", label: "stack" },
+  { href: "#experience", label: "work" },
+  { href: "#projects", label: "projects" },
+  { href: "#github", label: "github" },
+  { href: "#contact", label: "contact" },
 ];
 
 export function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const [open, setOpen] = useState(false);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-[var(--color-background)]/80 backdrop-blur-md border-b border-[var(--color-border)]"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="max-w-6xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <Link
-            to="/"
-            className="text-sm font-mono tracking-tight hover:opacity-80 transition-opacity flex items-center"
-          >
-            <span className="text-[var(--color-gradient-start)]">~</span>
-            <span className="text-[var(--color-muted)]">/</span>
-            <span className="text-[var(--color-foreground)]">nk</span>
-            <span className="w-1.5 h-4 bg-[var(--color-foreground)] ml-0.5 animate-pulse" />
-          </Link>
+    <header className="fixed top-0 inset-x-0 z-50 glass !border-x-0 !border-t-0">
+      <nav className="max-w-4xl mx-auto px-5 h-12 flex items-center justify-between font-mono text-xs">
+        <Link to="/" className="flex items-center hover:opacity-80 transition-opacity">
+          <span className="text-[var(--color-gradient-start)]">~</span>
+          <span className="text-[var(--color-muted)]">/</span>
+          <span>nk</span>
+          <span className="w-1.5 h-3.5 bg-[var(--color-gradient-start)] ml-0.5 animate-pulse" />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <ul className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors link-underline"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <ul className="hidden md:flex items-center gap-5">
+          {navLinks.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                className="text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors"
+              >
+                <span className="text-[var(--color-muted-foreground)]">./</span>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-          {/* Resume Button */}
-          <Link
-            to="/resume"
-            className="hidden md:inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-[var(--color-foreground)] text-[var(--color-background)] rounded-md hover:opacity-90 transition-opacity"
-          >
-            Resume
-          </Link>
+        <Link
+          to="/resume"
+          className="hidden md:inline-flex px-3 py-1 rounded border border-[var(--color-border-hover)] hover:border-[var(--color-gradient-start)] hover:text-[var(--color-gradient-start)] transition-colors"
+        >
+          resume.pdf
+        </Link>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-[var(--color-muted)] hover:text-[var(--color-foreground)]"
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-[var(--color-border)] pt-4">
-            <ul className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <Link
-                  to="/resume"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-[var(--color-foreground)] text-[var(--color-background)] rounded-md"
-                >
-                  Resume
-                </Link>
-              </li>
-            </ul>
-          </div>
-        )}
+        <button
+          onClick={() => setOpen(!open)}
+          className="md:hidden p-1 text-[var(--color-muted)]"
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
+          {open ? <X size={18} /> : <Menu size={18} />}
+        </button>
       </nav>
+
+      {open && (
+        <ul className="md:hidden border-t border-white/10 px-5 py-3 flex flex-col gap-3 font-mono text-xs">
+          {navLinks.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} onClick={() => setOpen(false)} className="text-[var(--color-muted)]">
+                ./{l.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <Link to="/resume" onClick={() => setOpen(false)} className="text-[var(--color-gradient-start)]">
+              resume.pdf
+            </Link>
+          </li>
+        </ul>
+      )}
     </header>
   );
 }
