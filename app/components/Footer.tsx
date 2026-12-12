@@ -3,7 +3,7 @@ import { personalInfo } from "~/data/portfolio";
 export function Footer() {
   return (
     <footer className="px-5 py-8 border-t border-[var(--color-border)]">
-      <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-[var(--color-muted-foreground)]">
+      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-[var(--color-muted-foreground)]">
         <p>
           © {new Date().getFullYear()} {personalInfo.name.toLowerCase()} · built with react router 7
         </p>

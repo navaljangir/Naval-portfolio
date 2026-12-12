@@ -16,7 +16,7 @@ export function Header() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 glass !border-x-0 !border-t-0">
-      <nav className="max-w-4xl mx-auto px-5 h-12 flex items-center justify-between font-mono text-xs">
+      <nav className="max-w-5xl mx-auto px-5 h-12 flex items-center justify-between font-mono text-xs">
         <Link to="/" className="flex items-center hover:opacity-80 transition-opacity">
           <span className="text-[var(--color-gradient-start)]">~</span>
           <span className="text-[var(--color-muted)]">/</span>

@@ -83,9 +83,9 @@ function Commit({
 export function Experience() {
   return (
     <section id="experience" className="px-5 py-14">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
-          <SectionLabel n="03" label="work" />
+          <SectionLabel n="02" label="work" />
 
           <Window title="git log --graph --work" bodyClassName="p-5 sm:p-6">
             <div className="relative">

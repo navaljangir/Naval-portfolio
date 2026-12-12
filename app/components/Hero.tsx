@@ -67,11 +67,9 @@ const linkCls =
 
 export function Hero() {
   return (
-    <section className="relative px-5 pt-28 pb-16">
-      <div className="aurora" />
-      <div className="relative z-10 max-w-4xl mx-auto">
-        <div className="glow-frame">
-          <Window title="naval@bangalore: ~" bodyClassName="p-5 font-mono text-[13px] leading-relaxed min-h-[320px]">
+    <div className="h-full flex flex-col">
+        <div className="glow-frame flex-1 flex flex-col">
+          <Window title="naval@bangalore: ~" className="flex-1" bodyClassName="p-5 font-mono text-[13px] leading-relaxed min-h-[320px]">
             {blocks.map((b, i) => (
               <motion.div
                 key={b.cmd}
@@ -120,7 +118,6 @@ export function Hero() {
             <Mail size={13} /> email
           </a>
         </motion.div>
-      </div>
-    </section>
+    </div>
   );
 }

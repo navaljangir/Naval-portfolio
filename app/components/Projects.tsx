@@ -6,9 +6,9 @@ import { Window, SectionLabel } from "./Window";
 export function Projects() {
   return (
     <section id="projects" className="px-5 py-14">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
-          <SectionLabel n="04" label="projects" />
+          <SectionLabel n="03" label="projects" />
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-4">

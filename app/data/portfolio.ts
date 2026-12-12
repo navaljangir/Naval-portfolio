@@ -59,7 +59,7 @@ export const experience = [
         highlights: [
           "Built UPI Tap & Pay solo, end to end: an Android NFC client that reads the merchant's NFC tag, a Go backend and React web. Cut payment time from 6s to 2–3s and launched as an NPCI partner at Global Fintech Fest 2026.",
           "Raised UPI device-binding success from 51% to 78% across app and backend. Integrated Silent Mobile Verification, where a PSP session calls telecom-operator APIs over mobile data so the operator confirms the number with no user action (91% success), and replaced the SMS-path SIM picker with auto-selection of the registered SIM.",
-          "Built a self-serve, rule-based cohort engine that drives risk decisions, rewards and nudges for 100K daily transacting users (20M transactions/month). Risk, rewards and marketing teams launch cohorts with no engineering work.",
+          "Built a self-serve, rule-based cohort engine that drives risk decisions, rewards and nudges for 100K daily transacting users (20M transactions/month). Risk, rewards and marketing teams launch cohorts with no engineering work. Reached 1M users in 2 months.",
           "Built Mandate Interoperability across app and backend with our PSP: users port existing UPI AutoPay (recurring-payment) mandates from other apps into KreditBee, and out via callbacks. Currently in limited rollout.",
         ],
       },

@@ -1,5 +1,6 @@
 export { Header } from "./Header";
 export { Hero } from "./Hero";
+export { Dashboard } from "./Dashboard";
 export { About } from "./About";
 export { Skills } from "./Skills";
 export { Experience } from "./Experience";

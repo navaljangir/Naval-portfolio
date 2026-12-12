@@ -1,13 +1,10 @@
 import type { Route } from "./+types/home";
 import {
   Header,
-  Hero,
+  Dashboard,
   About,
-  Skills,
   Experience,
   Projects,
-  GitHub,
-  Contact,
   Footer,
 } from "~/components";
 import { personalInfo } from "~/data/portfolio";
@@ -43,13 +40,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
     <div className="min-h-screen bg-[var(--color-background)] page-grid">
       <Header />
       <main>
-        <Hero />
+        <Dashboard />
         <About />
-        <Skills />
         <Experience />
         <Projects />
-        <GitHub />
-        <Contact />
       </main>
       <Footer />
     </div>

@@ -55,7 +55,7 @@ const work = [
 export function About() {
   return (
     <section id="about" className="px-5 py-14">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <motion.div {...reveal()}>
           <SectionLabel n="01" label="about" />
         </motion.div>
